@@ -4,6 +4,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import Navbar from "./Navbar";
 
 const industries = [
   "Academia",
@@ -150,7 +151,7 @@ export default function DataOverview() {
 
   return (
     <main className="min-h-screen bg-[#F7F8F3] text-[#193F34]">
-      <header className="mx-auto flex h-[76px] max-w-[1120px] items-center justify-between border-b border-[#D9DED6] px-6">
+      {/* <header className="mx-auto flex h-[76px] max-w-[1120px] items-center justify-between border-b border-[#D9DED6] px-6">
         <div className="flex items-center gap-4">
           <Link href="/" aria-label="Strata home" className="flex items-center gap-2">
             <span className="relative flex h-7 w-7 flex-col justify-center gap-[3px]">
@@ -176,7 +177,8 @@ export default function DataOverview() {
         >
           Back to overview
         </Link>
-      </header>
+      </header> */}
+      <Navbar/>
 
       <section className="mx-auto w-full max-w-[620px] px-6 pb-20 pt-9">
         <div className="mb-8">
