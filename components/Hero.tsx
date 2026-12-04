@@ -89,7 +89,7 @@ export default function Hero() {
       </section>
 
       {/* Data Guide Strip */}
-      <section className="bg-[#F5F6F0] px-6 py-10 md:px-14 md:py-12">
+      {/* <section className="bg-[#F5F6F0] px-6 py-10 md:px-14 md:py-12">
         <div className="mx-auto flex max-w-[1328px] flex-col items-start justify-between gap-5 sm:flex-row sm:items-center">
 
           <h2 className="font-serif text-[25px] tracking-[-0.5px] text-[#21483C] md:text-[30px]">
@@ -104,7 +104,7 @@ export default function Hero() {
           </Link>
 
         </div>
-      </section>
+      </section> */}
     </>
   );
 }

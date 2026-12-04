@@ -1,79 +1,155 @@
+
 "use client";
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 
-const categories = [
-  "Customer & support",
-  "Communications",
-  "Finance & operations",
-  "Code & engineering",
-  "Projects & knowledge",
-  "Specialist records",
+const industries = [
+  "Academia",
+  "STEM",
+  "Software/Code",
+  "Government",
+  "Legal",
+  "Business Operations",
+  "Healthcare",
+  "Finance",
+  "Consulting",
+  "Other",
 ];
 
-const volumeOptions = [
-  "Under 10,000 records",
-  "10,000–50,000 records",
-  "50,000–250,000 records",
-  "250,000+ records",
+const revenueRanges = [
+  "Pre-revenue",
+  "$0–$1M",
+  "$1M–$10M",
+  "$10M–$50M",
+  "$50M–$200M",
+  "$200M+",
 ];
 
-const periodOptions = [
-  "Less than 1 year",
-  "1–3 years",
-  "3–5 years",
-  "More than 5 years",
-];
+const inputClass =
+  "h-[44px] w-full rounded-[8px] border border-[#D5DCD4] bg-white px-3 text-[14px] text-[#344B40] outline-none transition placeholder:text-[#9AA69D] focus:border-[#547B6C]";
 
-const languageOptions = ["English", "Hindi", "Other"];
+const labelClass = "mb-2 block text-[13px] font-medium text-[#29483B]";
 
-type Props = {
-  initialCategory?: string;
-};
+function Field({
+  label,
+  name,
+  type = "text",
+  placeholder,
+}: {
+  label: string;
+  name: string;
+  type?: string;
+  placeholder?: string;
+}) {
+  return (
+    <div>
+      <label htmlFor={name} className={labelClass}>
+        {label}
+      </label>
+      <input
+        id={name}
+        name={name}
+        type={type}
+        placeholder={placeholder}
+        className={inputClass}
+      />
+    </div>
+  );
+}
 
-export default function DataOverview({ initialCategory }: Props) {
+function SelectField({
+  label,
+  name,
+  options,
+}: {
+  label: string;
+  name: string;
+  options: string[];
+}) {
+  return (
+    <div>
+      <label htmlFor={name} className={labelClass}>
+        {label}
+      </label>
+      <select id={name} name={name} defaultValue="" className={inputClass}>
+        <option value="" disabled>
+          Select an option
+        </option>
+        {options.map((option) => (
+          <option key={option} value={option}>
+            {option}
+          </option>
+        ))}
+      </select>
+    </div>
+  );
+}
+
+function RadioField({
+  label,
+  name,
+  options,
+  helper,
+}: {
+  label: string;
+  name: string;
+  options: string[];
+  helper?: string;
+}) {
+  return (
+    <fieldset>
+      <legend className={labelClass}>{label}</legend>
+      {helper && (
+        <p className="mb-3 text-[12px] text-[#77847B]">{helper}</p>
+      )}
+      <div className="flex flex-wrap gap-x-6 gap-y-3">
+        {options.map((option) => (
+          <label
+            key={option}
+            className="flex cursor-pointer items-center gap-2 text-[13px] text-[#405B4D]"
+          >
+            <input
+              type="radio"
+              name={name}
+              value={option}
+              className="h-4 w-4 accent-[#205447]"
+            />
+            {option}
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  );
+}
+
+export default function DataOverview() {
   const router = useRouter();
-
-  const [selectedCategories, setSelectedCategories] = useState<string[]>([
-    categories.includes(initialCategory || "")
-      ? initialCategory!
-      : "Customer & support",
-  ]);
-
-  const [categoryOpen, setCategoryOpen] = useState(false);
-  const [volume, setVolume] = useState("10,000–50,000 records");
-  const [period, setPeriod] = useState("1–3 years");
-  const [language, setLanguage] = useState("English");
-
-  const toggleCategory = (category: string) => {
-    setSelectedCategories((current) =>
-      current.includes(category)
-        ? current.filter((item) => item !== category)
-        : [...current, category]
-    );
-  };
+  const [industry, setIndustry] = useState("");
 
   const handleContinue = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
-    if (selectedCategories.length === 0) return;
+    const formData = new FormData(event.currentTarget);
+    const pageData = Object.fromEntries(formData.entries());
 
-    const profileData = {
-      categories: selectedCategories,
-      volume,
-      period,
-      language,
-    };
+    const existingData = sessionStorage.getItem("strata-profile");
+    const profileData = existingData ? JSON.parse(existingData) : {};
 
-    sessionStorage.setItem("strata-profile", JSON.stringify(profileData));
+    sessionStorage.setItem(
+      "strata-profile",
+      JSON.stringify({
+        ...profileData,
+        companyInformation: pageData,
+      })
+    );
+
     router.push("/profile/data-sources");
   };
 
   return (
     <main className="min-h-screen bg-[#F7F8F3] text-[#193F34]">
-      {/* Profile header */}
       <header className="mx-auto flex h-[76px] max-w-[1120px] items-center justify-between border-b border-[#D9DED6] px-6">
         <div className="flex items-center gap-4">
           <Link href="/" aria-label="Strata home" className="flex items-center gap-2">
@@ -90,7 +166,7 @@ export default function DataOverview({ initialCategory }: Props) {
           <span className="h-7 w-px bg-[#D9DED6]" />
 
           <span className="text-[13px] text-[#53645B]">
-            Contributor profile
+            Client Data Licensing Intake
           </span>
         </div>
 
@@ -102,21 +178,17 @@ export default function DataOverview({ initialCategory }: Props) {
         </Link>
       </header>
 
-      {/* Form */}
-      <section className="mx-auto w-full max-w-[552px] px-6 pb-20 pt-9">
-        {/* Progress */}
+      <section className="mx-auto w-full max-w-[620px] px-6 pb-20 pt-9">
         <div className="mb-8">
           <div className="mb-3 flex items-center justify-between text-[10px] font-semibold uppercase tracking-[1.5px] text-[#52675C]">
-            <span>
-              Profile <span className="mx-3 text-[#9AA69D]">/</span> Data overview
-            </span>
+            <span>Client Data Licensing Intake</span>
             <span className="text-[11px] normal-case tracking-normal">
-              1 of 5
+              1 of 4
             </span>
           </div>
 
-          <div className="grid grid-cols-5 gap-[6px]">
-            {[1, 2, 3, 4, 5].map((step) => (
+          <div className="grid grid-cols-4 gap-[6px]">
+            {[1, 2, 3, 4].map((step) => (
               <span
                 key={step}
                 className={`h-[3px] rounded-full ${
@@ -127,163 +199,175 @@ export default function DataOverview({ initialCategory }: Props) {
           </div>
         </div>
 
-        <div className="mb-10">
+        <div className="mb-9">
           <h1 className="font-serif text-[36px] leading-[1.15] tracking-[-1.2px] text-[#193F34] sm:text-[40px]">
-            What records do you have?
+            Client Data Licensing Intake
           </h1>
-          <p className="mt-3 text-[15px] text-[#68766D]">
-            Choose the closest category. Estimates are fine.
+          <p className="mt-3 text-[14px] leading-6 text-[#68766D]">
+            Tell us about your organization and the data you may be able to
+            license. Approximate figures are fine. This is an initial inquiry,
+            not a licensing agreement. Do not submit confidential records.
           </p>
         </div>
 
-        <form onSubmit={handleContinue} className="space-y-7">
-          {/* Record categories */}
-          <div>
-            <label className="mb-2 block text-[13px] font-medium">
-              Record categories
-            </label>
+        <form onSubmit={handleContinue} className="space-y-10">
+          {/* Company Information */}
+          <section className="space-y-5">
+            <div className="border-b border-[#D5DCD4] pb-3">
+              <h2 className="font-serif text-[24px] tracking-[-0.5px]">
+                1. Company Information
+              </h2>
+            </div>
 
-            <div className="relative">
-              <button
-                type="button"
-                onClick={() => setCategoryOpen(!categoryOpen)}
-                aria-expanded={categoryOpen}
-                className="flex min-h-[44px] w-full items-center justify-between rounded-[8px] border border-[#D5DCD4] bg-white px-3 text-left text-[14px] shadow-[0_1px_2px_rgba(20,40,30,0.04)] outline-none transition focus:border-[#547B6C]"
-              >
-                <span className="truncate">
-                  {selectedCategories.length
-                    ? selectedCategories.join(", ")
-                    : "Choose categories"}
-                </span>
-                <svg
-                  className={`ml-3 h-4 w-4 shrink-0 text-[#65766C] transition ${
-                    categoryOpen ? "rotate-180" : ""
-                  }`}
-                  viewBox="0 0 20 20"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="m5 7.5 5 5 5-5"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </button>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <Field label="First name" name="firstName" />
+              <Field label="Last name" name="lastName" />
+            </div>
 
-              {categoryOpen && (
-                <div className="absolute z-10 mt-2 w-full rounded-[8px] border border-[#D5DCD4] bg-white p-2 shadow-lg">
-                  {categories.map((category) => (
-                    <label
-                      key={category}
-                      className="flex cursor-pointer items-center gap-3 rounded-md px-2 py-2.5 text-[13px] hover:bg-[#F3F6F0]"
-                    >
-                      <input
-                        type="checkbox"
-                        checked={selectedCategories.includes(category)}
-                        onChange={() => toggleCategory(category)}
-                        className="h-4 w-4 accent-[#205447]"
-                      />
-                      {category}
-                    </label>
-                  ))}
-                  <button
-                    type="button"
-                    onClick={() => setCategoryOpen(false)}
-                    className="mt-1 w-full border-t border-[#E6EAE4] px-2 pt-2 text-right text-[12px] font-medium text-[#205447]"
-                  >
-                    Done
-                  </button>
+            <Field label="Your title" name="title" />
+            <Field label="Company name" name="companyName" />
+            <Field label="Company website" name="companyWebsite" />
+
+            <div className="pt-2">
+              <h3 className="mb-4 text-[14px] font-semibold text-[#29483B]">
+                Registered Address
+              </h3>
+
+              <div className="space-y-4">
+                <Field
+                  label="Street and number / PO box"
+                  name="streetAddress"
+                />
+                <Field
+                  label="Apt, suite, building"
+                  name="addressLine2"
+                />
+
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <Field label="City" name="city" />
+                  <Field label="State / region" name="stateRegion" />
                 </div>
-              )}
+
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <Field label="Postal code" name="postalCode" />
+                  <Field label="Country" name="country" />
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Company Details */}
+          <section className="space-y-5">
+            <div className="border-b border-[#D5DCD4] pb-3">
+              <h2 className="font-serif text-[24px] tracking-[-0.5px]">
+                2. Company Details
+              </h2>
             </div>
 
-            <p className="mt-2 text-[12px] text-[#77847B]">
-              You can choose more than one category.
-            </p>
-          </div>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <Field
+                label="Employees today"
+                name="employeesToday"
+                type="number"
+              />
+              <Field
+                label="Employees at peak"
+                name="employeesAtPeak"
+                type="number"
+              />
+            </div>
 
-          {/* Volume and period */}
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label
-                htmlFor="volume"
-                className="mb-2 block text-[13px] font-medium"
-              >
-                Approximate volume
+              <label htmlFor="industry" className={labelClass}>
+                Industry
               </label>
               <select
-                id="volume"
-                value={volume}
-                onChange={(e) => setVolume(e.target.value)}
-                className="h-[44px] w-full rounded-[8px] border border-[#D5DCD4] bg-white px-3 text-[14px] text-[#344B40] outline-none focus:border-[#547B6C]"
+                id="industry"
+                name="industry"
+                value={industry}
+                onChange={(event) => setIndustry(event.target.value)}
+                className={inputClass}
               >
-                {volumeOptions.map((option) => (
-                  <option key={option}>{option}</option>
+                <option value="" disabled>
+                  Select an industry
+                </option>
+                {industries.map((option) => (
+                  <option key={option} value={option}>
+                    {option}
+                  </option>
                 ))}
               </select>
             </div>
 
-            <div>
-              <label
-                htmlFor="period"
-                className="mb-2 block text-[13px] font-medium"
-              >
-                Period covered
-              </label>
-              <select
-                id="period"
-                value={period}
-                onChange={(e) => setPeriod(e.target.value)}
-                className="h-[44px] w-full rounded-[8px] border border-[#D5DCD4] bg-white px-3 text-[14px] text-[#344B40] outline-none focus:border-[#547B6C]"
-              >
-                {periodOptions.map((option) => (
-                  <option key={option}>{option}</option>
-                ))}
-              </select>
+            {industry === "Other" && (
+              <Field
+                label="If Other, please specify"
+                name="otherIndustry"
+              />
+            )}
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <Field label="Year founded" name="yearFounded" type="number" />
+              <Field label="Phone number" name="phoneNumber" type="tel" />
             </div>
-          </div>
 
-          {/* Main language */}
-          <div>
-            <label
-              htmlFor="language"
-              className="mb-2 block text-[13px] font-medium"
-            >
-              Main language
-            </label>
-            <select
-              id="language"
-              value={language}
-              onChange={(e) => setLanguage(e.target.value)}
-              className="h-[44px] w-full rounded-[8px] border border-[#D5DCD4] bg-white px-3 text-[14px] text-[#344B40] outline-none focus:border-[#547B6C]"
-            >
-              {languageOptions.map((option) => (
-                <option key={option}>{option}</option>
-              ))}
-            </select>
-          </div>
+            <div>
+              <label htmlFor="businessDescription" className={labelClass}>
+                Brief description of your business
+              </label>
+              <textarea
+                id="businessDescription"
+                name="businessDescription"
+                rows={4}
+                className="w-full rounded-[8px] border border-[#D5DCD4] bg-white px-3 py-3 text-[14px] text-[#344B40] outline-none transition placeholder:text-[#9AA69D] focus:border-[#547B6C]"
+              />
+            </div>
 
-          {/* Form actions */}
+            <RadioField
+              label="Have you raised money from outside investors?"
+              name="outsideInvestors"
+              helper="Investors such as VCs or angels. Loans and your own money do not count."
+              options={["No, self-funded", "Yes"]}
+            />
+
+            <SelectField
+              label="Annual revenue range"
+              name="annualRevenue"
+              options={revenueRanges}
+            />
+
+            <RadioField
+              label="Is the company still trading?"
+              name="tradingStatus"
+              options={["Live", "Insolvent"]}
+            />
+
+            <RadioField
+              label="Is your data in English?"
+              name="dataLanguage"
+              options={["Yes", "Mostly English", "No"]}
+            />
+          </section>
+
           <div className="flex items-center justify-between border-t border-[#D5DCD4] pt-6">
-            <button
-              type="button"
-              onClick={() => router.back()}
+            <Link
+              href="/"
               className="text-[13px] text-[#405B4D] underline underline-offset-4 transition hover:text-[#829086]"
             >
               Back
-            </button>
+            </Link>
 
             <button
               type="submit"
-              disabled={selectedCategories.length === 0}
-              className="rounded-full bg-[#205447] px-7 py-3 text-[13px] font-medium text-white transition hover:bg-[#163F34] disabled:cursor-not-allowed disabled:opacity-50"
+              className="rounded-full bg-[#205447] px-7 py-3 text-[13px] font-medium text-white transition hover:bg-[#163F34]"
             >
               Continue
             </button>
           </div>
+
+          <p className="text-center text-[11px] text-[#87938A]">
+            Client Data Licensing Intake · General Business · 1 of 4
+          </p>
         </form>
       </section>
     </main>
