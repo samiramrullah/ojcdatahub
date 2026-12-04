@@ -55,7 +55,7 @@ export default function DataGuide() {
   const selected = dataCategories[activeCategory];
 
   return (
-    <main className="min-h-screen bg-[#F5F6F0] px-6 py-16 md:px-14 md:py-20">
+    <main className="min-h-full bg-[#F5F6F0] px-6 py-16 md:px-14 md:py-20">
 
       <div className="mx-auto max-w-[1328px]">
 
