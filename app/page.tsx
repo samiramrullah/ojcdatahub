@@ -11,7 +11,6 @@ export default function Home() {
       <Hero/>
       <DataGuide/>
       <HowLicensingWorks/>
-      {/* Hero section will go here */}
     </main>
   );
 }
