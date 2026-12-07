@@ -1,4 +1,5 @@
 
+import AboutSection from "@/components/AboutSection";
 import AiDataLandscape from "@/components/AiDataLandscape";
 import DataGuide from "@/components/DataGuide";
 import Hero from "@/components/Hero";
@@ -10,9 +11,12 @@ export default function Home() {
     <main>
       <Navbar />
       <Hero/>
+       <AboutSection/>
       <DataGuide/>
       <HowLicensingWorks/>
+     
       <AiDataLandscape/>
+
     </main>
   );
 }
