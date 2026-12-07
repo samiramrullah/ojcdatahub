@@ -3,6 +3,8 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import Navbar from "./Navbar";
+import ProfileProgress from "./ProfileProgress";
 
 type ProfileData = {
   categories?: string[];
@@ -213,55 +215,20 @@ const handleSubmit = async () => {
   }
 };
 
-
-
   return (
     <main className="min-h-screen bg-[#F7F8F3] text-[#193F34]">
-      {/* Header */}
-      <header className="mx-auto flex h-[76px] max-w-[1200px] items-center justify-between border-b border-[#D9DED6] px-6">
-        <div className="flex items-center gap-4">
-          <div className="flex items-center gap-2">
-            <span className="text-[27px] leading-none">◆</span>
-            <span className="text-[22px] font-bold tracking-tight">
-              Strata
-            </span>
-          </div>
-
-          <div className="h-7 w-px bg-[#D5DDD5]" />
-
-          <span className="text-sm text-[#53635A]">
-            Contributor profile
-          </span>
-        </div>
-
-        <button
-          onClick={() => router.push("/")}
-          className="text-sm font-medium hover:underline"
-        >
-          Back to overview
-        </button>
-      </header>
-
+     <Navbar/>
       <section className="mx-auto w-full max-w-[550px] px-5 pb-10 pt-9">
         {/* Progress */}
         <div className="mb-8">
           <div className="mb-3 flex items-center justify-between">
-            <div className="flex items-center gap-4 font-mono text-[11px] font-medium tracking-wide">
+            {/* <div className="flex items-center gap-4 font-mono text-[11px] font-medium tracking-wide">
               <span>PROFILE</span>
               <span className="text-[#829087]">/</span>
               <span>REVIEW PROFILE</span>
-            </div>
-
+            </div> */}
+<ProfileProgress/>
             <span className="text-xs text-[#53635A]">5 of 5</span>
-          </div>
-
-          <div className="grid grid-cols-5 gap-[6px]">
-            {[1, 2, 3, 4, 5].map((step) => (
-              <div
-                key={step}
-                className="h-[4px] rounded-full bg-[#205447]"
-              />
-            ))}
           </div>
         </div>
 

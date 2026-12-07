@@ -20,7 +20,7 @@ const groups: Group[] = [
     title: "AI Developers",
     description: "Build and train AI models.",
     companies: [
-      { name: "Amazon", icon: "/logos/Amazon-Logo.png", textClass: "lowercase" },
+      { name: "Amazon", icon: "/logos/Amazon-Logo.d", textClass: "lowercase" },
       { name: "Apple", icon: "/logos/Apple_logo.svg" },
       { name: "OpenAI", icon: "/logos/openai-com-logo.svg" }, 
       { name: "Google DeepMind", icon: "/logos/Google DeepMind.png" },
@@ -36,11 +36,11 @@ const groups: Group[] = [
     companies: [
       { name: "Handshake", icon: "/logos/handshake.svg", textClass: "italic" },
       { name: "Turing", icon: "/logos/turing.svg" },
-      { name: "micro1", icon: "/logos/micro1.svg" },
-      { name: "Surge AI", icon: "/logos/surge-ai.svg", textClass: "font-normal lowercase" },
+      { name: "micro1", icon: "/logos/micro1.d" },
+      { name: "Surge AI", icon: "/logos/surge-ai-logo.png", textClass: "font-normal lowercase" },
       { name: "Appen", icon: "/logos/appen.svg" },
       { name: "Labelbox", icon: "/logos/labelbox.svg" },
-      { name: "Scale AI", icon: "/logos/scale-ai.svg" },
+      { name: "Scale AI", icon: "/logos/scaleai.webp" },
       { name: "Mercor", icon: "/logos/mercor.svg" },
     ],
     reverse: true,

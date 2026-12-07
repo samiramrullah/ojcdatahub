@@ -2,8 +2,10 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 import Link from "next/link";
+import Navbar from "./Navbar";
+import ProfileProgress from "./ProfileProgress";
 
 const industries = [
   "Academia",
@@ -84,7 +86,6 @@ const initialData: FormData = {
 
 export default function DataOverview() {
   const router = useRouter();
-
   const [formData, setFormData] = useState<FormData>(initialData);
 
   const updateField = (field: keyof FormData, value: string) => {
@@ -93,7 +94,16 @@ export default function DataOverview() {
       [field]: value,
     }));
   };
+  const pathname = usePathname();
 
+  const steps = [
+    "/profile",
+    "/profile/data-sources",
+    "/profile/organization",
+    "/profile/rights-privacy",
+  ];
+
+  const currentStep = steps.indexOf(pathname);
   const handleContinue = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
@@ -184,52 +194,11 @@ export default function DataOverview() {
 
   return (
     <main className="min-h-screen bg-[#F7F8F3] text-[#193F34]">
-      <header className="mx-auto flex h-[76px] max-w-[1120px] items-center justify-between border-b border-[#D9DED6] px-6">
-        <div className="flex items-center gap-4">
-          <Link href="/" className="flex items-center gap-2">
-            <span className="relative flex h-7 w-7 flex-col justify-center gap-[3px]">
-              <span className="ml-[5px] h-[8px] w-[17px] -skew-y-[28deg] bg-[#205447]" />
-              <span className="h-[8px] w-[17px] -skew-y-[28deg] bg-[#205447]" />
-              <span className="ml-[5px] h-[8px] w-[17px] -skew-y-[28deg] bg-[#205447]" />
-            </span>
-            <span className="text-[23px] font-semibold tracking-[-1.3px]">
-              Strata
-            </span>
-          </Link>
-
-          <span className="h-7 w-px bg-[#D9DED6]" />
-          <span className="text-[13px] text-[#53645B]">
-            Client Data Licensing Intake
-          </span>
-        </div>
-
-        <Link
-          href="/"
-          className="text-[13px] font-medium text-[#294C40] underline underline-offset-4"
-        >
-          Back to overview
-        </Link>
-      </header>
+      <Navbar />
 
       <section className="mx-auto w-full max-w-[680px] px-6 pb-20 pt-9">
         <div className="mb-8">
-          <div className="mb-3 flex items-center justify-between text-[10px] font-semibold uppercase tracking-[1.5px] text-[#52675C]">
-            <span>Client Data Licensing Intake</span>
-            <span className="text-[11px] normal-case tracking-normal">
-              1 of 4
-            </span>
-          </div>
-
-          <div className="grid grid-cols-4 gap-[6px]">
-            {[1, 2, 3, 4].map((step) => (
-              <span
-                key={step}
-                className={`h-[3px] rounded-full ${
-                  step === 1 ? "bg-[#205447]" : "bg-[#DCE2DA]"
-                }`}
-              />
-            ))}
-          </div>
+          <ProfileProgress/>
         </div>
 
         <div className="mb-10">

@@ -3,6 +3,8 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import Navbar from "./Navbar";
+import ProfileProgress from "./ProfileProgress";
 
 const controlOptions = [
   "Our organization controls them",
@@ -65,35 +67,10 @@ export default function RightsPrivacy() {
 
   return (
     <main className="min-h-screen bg-[#F7F8F3] text-[#193F34]">
-      {/* Header */}
-      <header className="mx-auto flex h-[76px] max-w-[1200px] items-center justify-between border-b border-[#D9DED6] px-6">
-        <div className="flex items-center gap-4">
-          <div className="flex items-center gap-2">
-            <span className="text-[27px] leading-none">◆</span>
-            <span className="text-[22px] font-bold tracking-tight">
-              Strata
-            </span>
-          </div>
-
-          <div className="h-7 w-px bg-[#D5DDD5]" />
-
-          <span className="text-sm text-[#53635A]">
-            Contributor profile
-          </span>
-        </div>
-
-        <button
-          onClick={() => router.push("/")}
-          className="text-sm font-medium text-[#193F34] hover:underline"
-        >
-          Back to overview
-        </button>
-      </header>
-
-      {/* Form */}
+      <Navbar/>
       <section className="mx-auto w-full max-w-[550px] px-5 pb-10 pt-9">
         {/* Progress */}
-        <div className="mb-8">
+        {/* <div className="mb-8">
           <div className="mb-3 flex items-center justify-between">
             <div className="flex items-center gap-4 font-mono text-[11px] font-medium tracking-wide">
               <span>PROFILE</span>
@@ -114,7 +91,8 @@ export default function RightsPrivacy() {
               />
             ))}
           </div>
-        </div>
+        </div> */}
+        <ProfileProgress/>
 
         {/* Heading */}
         <div className="mb-11">

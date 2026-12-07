@@ -17,7 +17,7 @@ export default function Navbar() {
         <Link
           href="/"
           className="flex items-center"
-          aria-label="Strata home"
+          aria-label="logo"
         >
           <Image
             src="/assets/logo.png"

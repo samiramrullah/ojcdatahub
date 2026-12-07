@@ -3,6 +3,8 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import Navbar from "./Navbar";
+import ProfileProgress from "./ProfileProgress";
 
 type ProfileData = {
   organizationName?: string;
@@ -43,34 +45,16 @@ export default function ProfileConfirmation() {
 
   return (
     <main className="flex min-h-screen flex-col bg-[#E8F0E2] text-[#193F34]">
-      {/* Header */}
-      <header className="mx-auto flex h-[76px] w-full max-w-[1200px] items-center justify-between border-b border-[#D5E0D1] px-6">
-        <div className="flex items-center gap-4">
-          <div className="flex items-center gap-2">
-            <span className="text-[27px] leading-none">◆</span>
-            <span className="text-[22px] font-bold tracking-tight">
-              Strata
-            </span>
-          </div>
+      <Navbar />
 
-          <div className="h-7 w-px bg-[#C9D6C7]" />
+      <section className="flex flex-1 flex-col items-center justify-center px-5 pb-20 pt-10 text-center">
 
-          <span className="text-sm text-[#53635A]">
-            Contributor profile
-          </span>
+        {/* Progress Bar */}
+        <div className="mb-16 w-full max-w-[810px] text-left">
+          <ProfileProgress />
         </div>
 
-        <button
-          onClick={() => router.push("/")}
-          className="text-sm font-medium hover:underline"
-        >
-          Back to overview
-        </button>
-      </header>
-
-      {/* Confirmation */}
-      <section className="flex flex-1 flex-col items-center justify-center px-5 pb-20 text-center">
-        {/* Success icon */}
+        {/* Success Icon */}
         <div className="mb-7 flex h-[58px] w-[58px] items-center justify-center rounded-full bg-[#D6E8CC]">
           <svg
             width="25"
@@ -89,10 +73,12 @@ export default function ProfileConfirmation() {
           </svg>
         </div>
 
+        {/* Confirmation Heading */}
         <h1 className="font-serif text-[48px] leading-tight tracking-[-1.8px] sm:text-[54px]">
           Your profile is in.
         </h1>
 
+        {/* Confirmation Message */}
         <p className="mt-6 max-w-[570px] text-[16px] leading-[1.7] text-[#68776E]">
           If {organization}’s records fit a training need, we’ll contact{" "}
           {contact} at
@@ -101,7 +87,9 @@ export default function ProfileConfirmation() {
           opportunity.
         </p>
 
+        {/* Back Button */}
         <button
+          type="button"
           onClick={() => router.push("/")}
           className="mt-14 rounded-full bg-[#205447] px-8 py-3 text-sm font-medium text-white transition hover:bg-[#163F34]"
         >
@@ -109,7 +97,7 @@ export default function ProfileConfirmation() {
         </button>
       </section>
 
-      {/* Reference footer */}
+      {/* Footer */}
       <footer className="flex min-h-[43px] items-center justify-between border-t border-[#D5DED1] bg-[#F0F1EA] px-6 text-[10px] text-[#59665E]">
         <div className="flex items-center gap-4 font-mono tracking-wide">
           <span>OPTION B</span>
