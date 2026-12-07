@@ -54,7 +54,7 @@ export default function HowLicensingWorks() {
       <div className="mx-auto max-w-[1100px]">
         {/* Header */}
         <header className="mx-auto flex max-w-[620px] flex-col items-center text-center">
-          <p className="mb-6 text-[11px] font-medium uppercase tracking-[1.4px] text-[#527267]">
+          <p id="Howlicensingworks" className="mb-6 text-[11px] font-medium uppercase tracking-[1.4px] text-[#527267]">
             How licensing works
           </p>
 

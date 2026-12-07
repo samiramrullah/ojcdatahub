@@ -222,11 +222,6 @@ const handleSubmit = async () => {
         {/* Progress */}
         <div className="mb-8">
           <div className="mb-3 flex items-center justify-between">
-            {/* <div className="flex items-center gap-4 font-mono text-[11px] font-medium tracking-wide">
-              <span>PROFILE</span>
-              <span className="text-[#829087]">/</span>
-              <span>REVIEW PROFILE</span>
-            </div> */}
 <ProfileProgress/>
             <span className="text-xs text-[#53635A]">5 of 5</span>
           </div>

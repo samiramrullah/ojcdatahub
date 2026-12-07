@@ -60,7 +60,7 @@ export default function DataGuide() {
       <div className="mx-auto max-w-[1328px]">
 
         {/* Heading */}
-        <p className="mb-6 text-[11px] font-medium uppercase tracking-[1.5px] text-[#527267]">
+        <p id="data-guide" className="mb-6 text-[11px] font-medium uppercase tracking-[1.5px] text-[#527267]">
           Data Guide
         </p>
 
