@@ -1,6 +1,7 @@
 
 import AboutSection from "@/components/AboutSection";
 import AiDataLandscape from "@/components/AiDataLandscape";
+import ApplySection from "@/components/ApplySection";
 import DataGuide from "@/components/DataGuide";
 import Hero from "@/components/Hero";
 import HowLicensingWorks from "@/components/HowLicensingWorks";
@@ -16,7 +17,7 @@ export default function Home() {
       <HowLicensingWorks/>
      
       <AiDataLandscape/>
-
+<ApplySection/>
     </main>
   );
 }
