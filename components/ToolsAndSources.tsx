@@ -5,24 +5,60 @@ import { useRouter } from "next/navigation";
 import Navbar from "./Navbar";
 import ProfileProgress from "./ProfileProgress";
 
-const suggestedPlatforms = [
-  "Zendesk",
-  "Salesforce",
-  "HubSpot",
-  "Intercom",
-  "Jira",
-  "Confluence",
-  "Microsoft SharePoint",
-  "Google Drive",
-  "ServiceNow",
-  "Other",
+const platformGroups = [
+  {
+    label: "Productivity & Communications",
+    items: [
+      "Slack",
+      "MS Calendar",
+      "Gmail",
+      "Google Chat",
+      "Claude Enterprise",
+      "Confluence",
+      "Discord",
+      "Dropbox",
+      "MS OneNote",
+      "MS Outlook",
+      "MS OneDrive",
+      "Google Drive",
+      "Google Gemini",
+      "ChatGPT Enterprise",
+      "Figma",
+      "Box",
+      "Calendly",
+      "MS Teams",
+      "MS SharePoint",
+      "Google Calendar",
+      "Zoom",
+      "Notion",
+      "Coda",
+      "Autodesk (Fusion Team, BIM 360, ACC Docs)",
+      "Fathom",
+    ],
+  },
+  {
+    label: "Project Management",
+    items: [
+      "Linear",
+      "Monday",
+      "ClickUp",
+      "Jira",
+      "ServiceNow",
+      "Adobe Creative Cloud",
+      "Trello",
+      "Asana",
+      "Adobe Workfront",
+    ],
+  },
+  { label: "", items: ["Other"] },
 ];
 
 export default function ToolsAndSources() {
   const router = useRouter();
 
-  const [platforms, setPlatforms] = useState(["Zendesk", "Salesforce"]);
+  const [platforms, setPlatforms] = useState<string[]>([]);
   const [platformName, setPlatformName] = useState("");
+  const [open, setOpen] = useState(false);
   const [context, setContext] = useState(
     "Resolved tickets include notes on the fix."
   );
@@ -30,9 +66,12 @@ export default function ToolsAndSources() {
   const addPlatform = (name: string) => {
     const value = name.trim();
 
-    if (!value || platforms.some(
-      (platform) => platform.toLowerCase() === value.toLowerCase()
-    )) {
+    if (
+      !value ||
+      platforms.some(
+        (platform) => platform.toLowerCase() === value.toLowerCase()
+      )
+    ) {
       return;
     }
 
@@ -62,28 +101,24 @@ export default function ToolsAndSources() {
     router.push("/profile/organization");
   };
 
-  const matches = suggestedPlatforms.filter(
-    (item) =>
-      platformName.trim() &&
-      item.toLowerCase().includes(platformName.toLowerCase()) &&
-      !platforms.includes(item)
-  );
+  const query = platformName.trim().toLowerCase();
+
+  const filteredGroups = platformGroups
+    .map((group) => ({
+      ...group,
+      items: group.items.filter(
+        (item) =>
+          !platforms.includes(item) && item.toLowerCase().includes(query)
+      ),
+    }))
+    .filter((group) => group.items.length > 0);
 
   return (
     <main className="min-h-screen bg-[#F7F8F3] text-[#193F34]">
-      <Navbar/>
+      <Navbar />
       <section className="mx-auto w-full max-w-[552px] px-6 pb-20 pt-9">
         <div className="mb-8">
-          {/* <div className="mb-3 flex items-center justify-between text-[10px] font-semibold uppercase tracking-[1.5px] text-[#52675C]">
-            <span>
-              Profile <span className="mx-3 text-[#9AA69D]">/</span> Tools and
-              sources
-            </span>
-            <span className="text-[11px] normal-case tracking-normal">
-              2 of 5
-            </span>
-          </div> */}
-            <ProfileProgress/>
+          <ProfileProgress />
         </div>
 
         <div className="mb-10">
@@ -131,6 +166,8 @@ export default function ToolsAndSources() {
                   id="platform"
                   value={platformName}
                   onChange={(event) => setPlatformName(event.target.value)}
+                  onFocus={() => setOpen(true)}
+                  onBlur={() => setOpen(false)}
                   onKeyDown={(event) => {
                     if (event.key === "Enter") {
                       event.preventDefault();
@@ -138,6 +175,7 @@ export default function ToolsAndSources() {
                     }
                   }}
                   placeholder="Platform name"
+                  autoComplete="off"
                   className="w-full bg-transparent text-[14px] outline-none placeholder:text-[#89958C]"
                 />
 
@@ -152,17 +190,29 @@ export default function ToolsAndSources() {
                 )}
               </div>
 
-              {matches.length > 0 && (
-                <div className="absolute z-10 mt-1 w-full rounded-lg border border-[#D5DCD4] bg-white p-1 shadow-lg">
-                  {matches.map((item) => (
-                    <button
-                      key={item}
-                      type="button"
-                      onClick={() => addPlatform(item)}
-                      className="block w-full rounded-md px-3 py-2 text-left text-[13px] hover:bg-[#F3F6F0]"
-                    >
-                      {item}
-                    </button>
+              {open && filteredGroups.length > 0 && (
+                <div
+                  onMouseDown={(event) => event.preventDefault()}
+                  className="absolute z-10 mt-1 max-h-[280px] w-full overflow-y-auto rounded-lg border border-[#D5DCD4] bg-white p-1 shadow-lg"
+                >
+                  {filteredGroups.map((group) => (
+                    <div key={group.label || "other"}>
+                      {group.label && (
+                        <p className="px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-[1px] text-[#77847B]">
+                          {group.label}
+                        </p>
+                      )}
+                      {group.items.map((item) => (
+                        <button
+                          key={item}
+                          type="button"
+                          onClick={() => addPlatform(item)}
+                          className="block w-full rounded-md px-3 py-2 text-left text-[13px] hover:bg-[#F3F6F0]"
+                        >
+                          {item}
+                        </button>
+                      ))}
+                    </div>
                   ))}
                 </div>
               )}
